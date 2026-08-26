@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta name="robots" content="noindex, nofollow">
+<title>Yolo Beer Garden - Cardápio Digital</title>
+<link rel="stylesheet" href="dist/output.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Hanken+Grotesk:wght@400;600&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<style>
+    .demo-nota { background: #ff5e07; color: #131313; }
+    .bg-night-garden {
+        background-image: radial-gradient(circle at top right, rgba(195, 244, 0, 0.08) 0%, transparent 40%),
+                          radial-gradient(circle at bottom left, rgba(255, 94, 7, 0.06) 0%, transparent 50%);
+    }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen bg-night-garden">
+
+<div id="site-header" class="sticky top-0 z-[60]">
+<!-- Demo notice -->
+<div class="demo-nota text-xs text-center py-2 px-4 font-bold uppercase tracking-wide z-[60]">
+    ⚠️ CARDÁPIO DEMONSTRATIVO — Itens, preços e agenda de DJs são exemplos ilustrativos. O conteúdo real será cadastrado pelo Yolo Beer Garden.
+</div>
+
+<!-- TopNavBar (Web) -->
+<nav class="hidden md:flex justify-between items-center w-full px-margin-desktop py-base max-w-container-max mx-auto z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10">
+    <div class="font-display-lg text-headline-lg font-black tracking-tighter text-primary">YOLO <span class="text-primary-container">BEER GARDEN</span></div>
+    <div class="flex gap-gutter">
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors font-menu-item text-menu-item scale-95 active:scale-90 transition-transform" href="#cervejas">Cervejas</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors font-menu-item text-menu-item scale-95 active:scale-90 transition-transform" href="#drinks">Drinks</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors font-menu-item text-menu-item scale-95 active:scale-90 transition-transform" href="#petiscos">Petiscos</a>
+        <a class="text-on-surface-variant hover:text-primary-container transition-colors font-menu-item text-menu-item scale-95 active:scale-90 transition-transform" href="#agenda">Agenda de DJs</a>
+    </div>
+    <div class="flex gap-4 text-on-surface-variant">
+        <button onclick="document.getElementById('search-input').focus()" class="hover:text-primary-container transition-colors" aria-label="Buscar no cardápio"><span class="material-symbols-outlined">search</span></button>
+        <button onclick="abrirInstagram()" class="hover:text-primary-container transition-colors" aria-label="Instagram do Yolo Beer Garden"><span class="material-symbols-outlined">photo_camera</span></button>
+        <button onclick="irParaContato()" class="hover:text-primary-container transition-colors" aria-label="Ir para contato e endereço"><span class="material-symbols-outlined">info</span></button>
+    </div>
+</nav>
+</div>
+<script>
+(function () {
+    var header = document.getElementById('site-header');
+    function medir() {
+        document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+    medir();
+    window.addEventListener('resize', medir);
+})();
+</script>
+
+<!-- Header Section -->
+<header class="relative w-full h-[480px] md:h-[600px] min-h-[340px] flex items-end px-margin-mobile md:px-margin-desktop pb-10 overflow-hidden">
+    <div class="absolute inset-0 bg-surface-container-lowest">
+        <img class="w-full h-full object-cover opacity-60" alt="Yolo Beer Garden à noite, iluminação neon lima sobre plantas tropicais, clima de beer garden" src="img/hero-beer-garden.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-transparent"></div>
+    </div>
+    <div class="relative z-10 w-full max-w-container-max mx-auto flex flex-col gap-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container-high/80 border border-white/10 rounded-full w-max backdrop-blur-md">
+            <span class="material-symbols-outlined text-primary-container text-[16px]">location_on</span>
+            <span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Setor Sul, Goiânia-GO</span>
+        </div>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-display-lg md:text-display-lg text-primary max-w-2xl">
+            Entre no <span class="text-primary-container text-glow">Electric Botanical</span>
+        </h1>
+        <p class="text-on-surface-variant max-w-lg font-body-md text-body-md">
+            DJ, drinks autorais e petiscos num beer garden a céu aberto no Setor Sul. Entrada: R$ 5,00 até às 20h.
+        </p>
+        <button onclick="irParaContato()" class="mt-2 w-max bg-surface/40 hover:bg-surface/60 border border-white/20 backdrop-blur-md text-primary rounded-full px-6 py-2.5 flex items-center gap-2 transition-all font-menu-item text-menu-item text-sm">
+            <span class="material-symbols-outlined text-[18px]">info</span>
+            Mais informações
+        </button>
+    </div>
+</header>
+
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pb-[110px] md:pb-16">
+    <!-- Sticky Category + Search Bar -->
+    <div class="sticky top-[var(--header-h)] z-40 glass-panel border-b border-white/5 -mx-margin-mobile md:mx-0 px-margin-mobile md:px-6 md:rounded-xl py-3 md:my-6 shadow-lg">
+        <div class="flex flex-col md:flex-row gap-3 md:gap-gutter items-center justify-between">
+            <div class="relative w-full md:w-64">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+                <input id="search-input" class="w-full bg-surface-container-high border border-white/5 rounded-full py-2 pl-10 pr-4 text-on-surface focus:outline-none focus:border-primary-container font-body-md text-sm placeholder-on-surface-variant" placeholder="Buscar no cardápio..." type="text">
+            </div>
+            <div id="category-nav" class="flex gap-2 w-full md:w-auto overflow-x-auto pb-1 hide-scrollbar snap-x">
+                <a data-cat="cervejas" class="cat-link snap-start flex-shrink-0 bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-sm text-label-sm flex items-center gap-2" href="#cervejas">
+                    <span class="material-symbols-outlined text-[18px]">sports_bar</span>
+                    Cervejas
+                </a>
+                <a data-cat="drinks" class="cat-link snap-start flex-shrink-0 bg-surface-container-high text-on-surface-variant hover:text-primary px-4 py-2 rounded-full font-label-sm text-label-sm flex items-center gap-2 transition-colors" href="#drinks">
+                    <span class="material-symbols-outlined text-[18px]">local_bar</span>
+                    Drinks
+                </a>
+                <a data-cat="petiscos" class="cat-link snap-start flex-shrink-0 bg-surface-container-high text-on-surface-variant hover:text-primary px-4 py-2 rounded-full font-label-sm text-label-sm flex items-center gap-2 transition-colors" href="#petiscos">
+                    <span class="material-symbols-outlined text-[18px]">restaurant</span>
+                    Petiscos
+                </a>
+                <a class="snap-start flex-shrink-0 bg-surface-container-high text-on-surface-variant hover:text-primary px-4 py-2 rounded-full font-label-sm text-label-sm flex items-center gap-2 transition-colors" href="#agenda">
+                    <span class="material-symbols-outlined text-[18px]">event</span>
+                    Agenda de DJs
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu-container" class="flex flex-col gap-16 mt-8">
+        <!-- Renderizado dinamicamente por js/main.js a partir de window.PRODUTOS -->
+    </div>
+
+    <!-- Agenda de DJs -->
+    <section id="agenda" class="scroll-mt-32 mt-20">
+        <div class="mb-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-white/10 mb-3">
+                <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                <span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Line-up (exemplo)</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary-container">queue_music</span>
+                Agenda de DJs
+            </h2>
+            <p class="text-on-surface-variant max-w-2xl mt-2 font-body-md text-body-md">
+                Ilustração de como a agenda semanal pode aparecer no site — nomes e datas fictícios, só pra mostrar o formato. A programação real e atualizada de DJs está sempre no
+                <a class="text-primary-container underline hover:text-primary" href="https://instagram.com/yolobeergarden" target="_blank" rel="noopener">Instagram @yolobeergarden</a>.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 mt-8">
+            <article class="md:col-span-7 glass-panel rounded-xl overflow-hidden relative min-h-[340px] flex flex-col justify-end p-6 border border-white/5">
+                <img class="absolute inset-0 w-full h-full object-cover opacity-45" alt="Cena ilustrativa de DJ tocando em ambiente de beer garden iluminado por luzes neon lima" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKqeoKg6HfkSeyEFQxW-t9TqP1G76Q8wsm2LUzkqOJyL5gDYeFnkbqjBau3d73Wvqnb8SVaM4dGZhQM6cYKJe23CwUgrE_ibTjIc2S1eY7LsXQoNK6-T4lC8jT9mLD3V_-a33T4RNGZyDwBhkGCYOp9ojW13sc8JHb3nzC8LJJZxsbmB1thfMHzdSsHHdmua9D-6JoNoHBsZKHRFPEgIrIS4_v2xxJs4C06rAV7nzQ0JA9h8cfviWm">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/60 to-transparent"></div>
+                <div class="relative z-10">
+                    <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">Sexta (exemplo)</span>
+                    <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mt-3">DJ Verde Elétrico</h3>
+                    <p class="text-on-surface-variant mt-1">Deep house e organic techno pra abrir a noite. Nome e horário ilustrativos.</p>
+                </div>
+            </article>
+            <div class="md:col-span-5 flex flex-col gap-4">
+                <article class="glass-panel rounded-xl p-5 border border-white/5 flex-1 flex flex-col justify-center">
+                    <span class="text-secondary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">Sábado (exemplo)</span>
+                    <h4 class="font-headline-lg text-xl font-bold text-primary mt-1">Selva Sound System</h4>
+                    <p class="text-on-surface-variant text-sm mt-2">Afrobeat e groove tropical. Nome e horário ilustrativos.</p>
+                </article>
+                <article class="glass-panel rounded-xl p-5 border border-white/5 flex-1 flex flex-col justify-center">
+                    <span class="text-secondary-container font-label-sm text-label-sm font-bold uppercase tracking-wider">Domingo (exemplo)</span>
+                    <h4 class="font-headline-lg text-xl font-bold text-primary mt-1">DJ Lua Cheia</h4>
+                    <p class="text-on-surface-variant text-sm mt-2">Sunset set, deep house e groove tropical. Nome e horário ilustrativos.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 bg-surface/80 backdrop-blur-xl border-t border-white/10 rounded-t-xl shadow-[0_-10px_20px_rgba(0,0,0,0.5)]">
+    <button onclick="irParaMenu()" class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-1.5 active:scale-90 transition-transform">
+        <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        <span class="font-label-sm text-label-sm mt-1">Cardápio</span>
+    </button>
+    <button onclick="irParaAgenda()" class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-3 py-1.5 transition-all">
+        <span class="material-symbols-outlined text-[22px]">event</span>
+        <span class="font-label-sm text-label-sm mt-1">Agenda</span>
+    </button>
+    <button onclick="abrirInstagram()" class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-3 py-1.5 transition-all">
+        <span class="material-symbols-outlined text-[22px]">photo_camera</span>
+        <span class="font-label-sm text-label-sm mt-1">Instagram</span>
+    </button>
+    <button onclick="irParaContato()" class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-xl px-3 py-1.5 transition-all">
+        <span class="material-symbols-outlined text-[22px]">info</span>
+        <span class="font-label-sm text-label-sm mt-1">Contato</span>
+    </button>
+</nav>
+
+<!-- Footer -->
+<footer id="footer-contato" class="w-full py-12 px-6 flex flex-col items-center gap-4 bg-surface-container-lowest border-t border-white/5 mb-[76px] md:mb-0">
+    <div class="font-headline-lg text-headline-lg-mobile text-primary text-center">YOLO BEER GARDEN</div>
+    <div class="flex flex-col md:flex-row gap-3 md:gap-6 items-center text-center">
+        <span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">WhatsApp: a confirmar</span>
+        <a class="text-on-surface-variant hover:text-primary-container opacity-90 hover:opacity-100 transition-opacity font-label-sm text-label-sm uppercase tracking-wider" href="https://instagram.com/yolobeergarden" target="_blank" rel="noopener">Instagram @yolobeergarden</a>
+        <span class="text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">R. 107, Q F32, 280 - St. Sul, Goiânia - GO, 74085-060</span>
+    </div>
+    <p class="font-body-md text-body-md text-on-surface-variant text-sm text-center max-w-md">Entrada: R$ 5,00 até às 20h. Demais horários de funcionamento a confirmar com a casa.</p>
+    <p class="font-body-md text-body-md text-on-surface-variant text-sm text-center opacity-60">© 2026 Yolo Beer Garden - Goiânia, GO.</p>
+</footer>
+
+<script src="js/produtos-data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
