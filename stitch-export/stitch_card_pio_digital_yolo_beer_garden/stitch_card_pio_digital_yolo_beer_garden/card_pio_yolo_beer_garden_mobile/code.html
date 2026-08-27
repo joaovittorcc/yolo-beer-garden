@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOLO BEER GARDEN - Menu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Archivo+Narrow:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c4c9ac",
+                      "on-tertiary-fixed": "#012113",
+                      "inverse-surface": "#e5e2e1",
+                      "tertiary-fixed": "#c7ebd4",
+                      "secondary-fixed-dim": "#ffb59a",
+                      "on-primary": "#283500",
+                      "surface-variant": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed": "#c3f400",
+                      "primary": "#ffffff",
+                      "tertiary": "#ffffff",
+                      "on-error": "#690005",
+                      "inverse-primary": "#506600",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#5a1b00",
+                      "background": "#131313",
+                      "on-tertiary-container": "#4b6b59",
+                      "tertiary-fixed-dim": "#accfb8",
+                      "surface-container": "#201f1f",
+                      "on-tertiary": "#173627",
+                      "surface-dim": "#131313",
+                      "on-primary-fixed": "#161e00",
+                      "surface-container-highest": "#353534",
+                      "on-tertiary-fixed-variant": "#2e4d3c",
+                      "secondary-container": "#ff5e07",
+                      "on-secondary-fixed-variant": "#802a00",
+                      "primary-fixed-dim": "#abd600",
+                      "secondary-fixed": "#ffdbce",
+                      "surface-bright": "#393939",
+                      "on-background": "#e5e2e1",
+                      "surface-container-high": "#2a2a2a",
+                      "on-surface": "#e5e2e1",
+                      "surface-tint": "#abd600",
+                      "outline-variant": "#444933",
+                      "outline": "#8e9379",
+                      "inverse-on-surface": "#313030",
+                      "surface-container-low": "#1c1b1b",
+                      "on-primary-fixed-variant": "#3c4d00",
+                      "on-secondary-container": "#531900",
+                      "on-secondary-fixed": "#370e00",
+                      "error-container": "#93000a",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-container": "#556d00",
+                      "secondary": "#ffb59a",
+                      "primary-container": "#c3f400",
+                      "surface": "#131313",
+                      "tertiary-container": "#c7ebd4"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "container-max": "1200px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Montserrat"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "label-sm": [
+                              "Archivo Narrow"
+                      ],
+                      "menu-item": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Montserrat"
+                      ],
+                      "headline-lg-mobile": [
+                              "Montserrat"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "900"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "menu-item": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "800"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(32, 31, 31, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(195, 244, 0, 0.5);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen pb-24 relative overflow-x-hidden">
+<!-- Top Navigation (Mobile Version of Brand Header) -->
+<header class="fixed top-0 w-full z-40 bg-surface/80 backdrop-blur-xl border-b border-white/5 py-4 px-margin-mobile flex justify-between items-center">
+<div class="font-display-lg text-headline-lg-mobile font-black tracking-tighter text-primary">
+            YOLO <span class="text-primary-container">BEER GARDEN</span>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-2xl">search</span>
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-margin-mobile flex flex-col gap-8">
+<!-- Scrolling Category Bar -->
+<div class="flex overflow-x-auto pb-4 -mx-margin-mobile px-margin-mobile gap-3 hide-scrollbar snap-x">
+<button class="snap-start flex-shrink-0 px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+                Cervejas
+            </button>
+<button class="snap-start flex-shrink-0 px-6 py-2 rounded-full glass-panel text-on-surface-variant font-label-sm text-label-sm border border-white/10">
+                Drinks
+            </button>
+<button class="snap-start flex-shrink-0 px-6 py-2 rounded-full glass-panel text-on-surface-variant font-label-sm text-label-sm border border-white/10">
+                Petiscos
+            </button>
+<button class="snap-start flex-shrink-0 px-6 py-2 rounded-full glass-panel text-on-surface-variant font-label-sm text-label-sm border border-white/10">
+                Eventos
+            </button>
+</div>
+<!-- Featured / Hero Section for active category -->
+<div class="relative w-full h-48 rounded-xl overflow-hidden glass-panel">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 mix-blend-overlay" data-alt="A macro shot of a frosty glass of amber craft beer on a dark wooden table in a dimly lit, high-energy beer garden. The background is a bokeh blur of neon green lights and dense, dark tropical foliage. The mood is vibrant, electric, and moody." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIf3_7AUYqqjVymJBY1J_UG7J8k3iIiAr5bpN7k_VBfvTCOfVwFaYT1OIq2IpWpUGJFDSiWgvEJIki_rC1aSreWlzeWDN0kI8G7CbkBShUJu16QVeUCC9UmTuBTH342qfVsXPMlbyxt0z4zOAad9B4V8jpdbCagUWLecfi09ysZjTXCML6I3InUFOB7tGp9pmmhJovF5hUniHutuls21TQa77eophbd601g0zC7WxOQZPVwUD-xZjO')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+<div class="absolute bottom-4 left-4 z-10">
+<span class="px-2 py-1 bg-primary-container text-on-primary-container rounded font-label-sm text-[10px] mb-2 inline-block">ON TAP NOW</span>
+<h2 class="font-menu-item text-headline-lg-mobile text-primary leading-none shadow-black drop-shadow-md">Yolo IPA</h2>
+</div>
+</div>
+<!-- Menu List -->
+<section class="flex flex-col gap-4">
+<!-- Menu Item Card 1 -->
+<div class="glass-panel rounded-xl flex overflow-hidden h-32 active:scale-[0.98] transition-transform">
+<div class="w-1/3 h-full relative">
+<img class="w-full h-full object-cover" data-alt="A close up shot of a hazy pale ale in a branded glass, condensation on the outside. Dark background with subtle neon electric lime backlighting illuminating the rim of the glass. Premium, moody, nightlife aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC69eyx4TvkBm6VHQzSxG1MXV-n56vCVvMnnnMYpTC7TDp9mSKvFCeEAIDQFoEJfpSEp4D7m6xMR96kRe9fw6v7ChUHB89GNFAMNPv-M8CSXnzW_jSBlaPCV78mGObOMLwRbvvTrYjCbAc-Jdfo2tKU369738X6TbizbJk7Doztzl8uS9k7XiMeb8loDGhVD-gG7h29bfz-TPy9hZ3E5KTLQKLqq540_a6jClANzTiRyLHhxQ0vZvUN"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<h3 class="font-menu-item text-menu-item text-primary">Hazy Pale Ale</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mt-1">Cítrica, refrescante e com notas de maracujá.</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-primary-container font-label-sm text-label-sm">R$ 28</span>
+<button class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Menu Item Card 2 -->
+<div class="glass-panel rounded-xl flex overflow-hidden h-32 active:scale-[0.98] transition-transform">
+<div class="w-1/3 h-full relative">
+<img class="w-full h-full object-cover" data-alt="A tall glass of dark stout beer with a thick creamy head resting on a dark slate coaster. The scene is lit with dramatic, moody lighting emphasizing the dark ruby hues of the stout against a pitch-black background with subtle green neon reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd2Zmxobcq_4m7K30GZSAjZ2y6utnX1DUmfFcQPEd2YeeaG_1sMp2axdAetwfn4U7k7zO3oTanWGrmJvytM8u8MM-kfjEXMXhwKZCH0IP6GlHPYytqT_v-_ncJHC64BwKvkinpdaX5qi9yTJ2V0sZsaBRE7J3jI9QwNi8rLUCQcSCNgtd-s6xGU5i2GFd08TMp1DmBvLIjg9VL6B_SpRdTJUliX3RpyKAm9wKk57n-ive4Ovr0pWMZ"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<h3 class="font-menu-item text-menu-item text-primary">Dry Stout</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mt-1">Notas de café torrado e chocolate amargo.</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-primary-container font-label-sm text-label-sm">R$ 32</span>
+<button class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Menu Item Card 3 -->
+<div class="glass-panel rounded-xl flex overflow-hidden h-32 active:scale-[0.98] transition-transform">
+<div class="w-1/3 h-full relative">
+<img class="w-full h-full object-cover" data-alt="A bright golden pilsner in a tall slender glass on a dark bar counter. The liquid is glowing slightly from under-lighting. The background is a deep charcoal gray with abstract, out of focus neon green shapes mimicking tropical leaves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClOpWKufLbkLHHdOzaYdCefcfZqxcLFuALv7OJAbjJxzo4wIUFdiXvzdQ2D2zswG-dsmFeDb0Kj8uBbwtbWwDNQ0KlMisnyC-_XeLO6uX7m69dLctRU_CW8PhE_eYXgUDyPZTNQ4QMV3b3AzJ1dh-Bx3fT8XFcC0Ck_X82GwcgWafPqGOx07m8ARfUEgfRlcLF1sqVzZ5WztXABQiiHki5xHJJN_MfPSnAGz4rinwJRCNfJSUBx1wg"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<h3 class="font-menu-item text-menu-item text-primary">Classic Pilsner</h3>
+<p class="text-on-surface-variant text-sm line-clamp-2 mt-1">Leve, dourada, final seco e amargor limpo.</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-primary-container font-label-sm text-label-sm">R$ 22</span>
+<button class="w-8 h-8 rounded-full bg-surface-bright flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Button (Book a Table) -->
+<button class="fixed bottom-28 right-margin-mobile z-40 bg-primary-container text-on-primary-container rounded-full px-6 py-4 flex items-center gap-2 shadow-[0_0_20px_rgba(195,244,0,0.3)] hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">event_seat</span>
+<span class="font-label-sm text-label-sm uppercase">Book a Table</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 bg-surface/80 backdrop-blur-lg border-t border-white/10 lg:hidden shadow-[0_-10px_20px_rgba(0,0,0,0.5)] rounded-t-xl pb-6">
+<!-- Active Item (Menu) -->
+<button class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-1.5 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-sm text-label-sm mt-1">Menu</span>
+</button>
+<!-- Inactive Items -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-bright p-2 rounded-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined">liquor</span>
+<span class="font-label-sm text-label-sm mt-1">Drinks</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-bright p-2 rounded-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-sm text-label-sm mt-1">Events</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-bright p-2 rounded-xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</button>
+</nav>
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

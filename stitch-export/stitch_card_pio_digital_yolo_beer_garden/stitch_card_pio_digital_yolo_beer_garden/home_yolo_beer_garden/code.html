@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yolo Beer Garden - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&amp;family=Hanken+Grotesk:wght@400;600&amp;family=Archivo+Narrow:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#c4c9ac",
+                        "surface-variant": "#353534",
+                        "on-background": "#e5e2e1",
+                        "secondary-container": "#ff5e07",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed": "#ffdbce",
+                        "tertiary": "#ffffff",
+                        "inverse-primary": "#506600",
+                        "surface-container-highest": "#353534",
+                        "on-primary-fixed": "#161e00",
+                        "surface": "#131313",
+                        "tertiary-fixed-dim": "#accfb8",
+                        "on-secondary-container": "#531900",
+                        "primary-container": "#c3f400",
+                        "secondary": "#ffb59a",
+                        "on-primary-container": "#556d00",
+                        "on-surface": "#e5e2e1",
+                        "surface-container": "#201f1f",
+                        "outline-variant": "#444933",
+                        "surface-bright": "#393939",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#c7ebd4",
+                        "on-tertiary-fixed-variant": "#2e4d3c",
+                        "primary-fixed": "#c3f400",
+                        "on-tertiary-container": "#4b6b59",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "on-tertiary": "#173627",
+                        "on-error": "#690005",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "outline": "#8e9379",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed": "#012113",
+                        "primary": "#ffffff",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#802a00",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#c7ebd4",
+                        "background": "#131313",
+                        "on-secondary": "#5a1b00",
+                        "surface-dim": "#131313",
+                        "primary-fixed-dim": "#abd600",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#283500",
+                        "on-secondary-fixed": "#370e00",
+                        "surface-tint": "#abd600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Montserrat"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Archivo Narrow"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "menu-item": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "menu-item": ["18px", { "lineHeight": "1.5", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glow-primary {
+            box-shadow: 0 0 15px theme('colors.primary-container');
+        }
+        .text-glow-primary {
+            text-shadow: 0 0 10px theme('colors.primary-container');
+        }
+        .glass-panel {
+            background: rgba(19, 19, 19, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Custom scrollbar for horizontal sections */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Mobile Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile py-base md:hidden bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-2xl">
+<div class="font-display-lg text-headline-lg-mobile font-black tracking-tighter text-primary">YOLO</div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-primary-container transition-colors">search</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:text-primary-container transition-colors">account_circle</span>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- Desktop Side Navigation Bar (Hidden on mobile) -->
+<nav class="hidden md:flex flex-col h-screen sticky top-0 p-gutter bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/5 shadow-2xl w-72 left-0 z-40 shrink-0">
+<div class="mb-12 flex flex-col items-center justify-center mt-4">
+<h1 class="font-display-lg text-headline-lg font-black text-primary tracking-tighter">YOLO</h1>
+<p class="text-on-surface-variant text-sm mt-1 uppercase tracking-widest text-center">Electric Botanical<br/>Garden</p>
+</div>
+<div class="flex-grow flex flex-col gap-2">
+<!-- Active Item: Assuming Home implies browsing Cervejas Artesanais or just general presence. We'll make Cervejas active for now as a default 'menu' entry point -->
+<a class="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold font-menu-item text-menu-item transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">transcribe</span>
+<span>Cervejas Artesanais</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 rounded-lg font-menu-item text-menu-item transition-all duration-300" href="#">
+<span class="material-symbols-outlined">local_bar</span>
+<span>Drinks Autorais</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 rounded-lg font-menu-item text-menu-item transition-all duration-300" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span>Petiscos</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 rounded-lg font-menu-item text-menu-item transition-all duration-300" href="#">
+<span class="material-symbols-outlined">queue_music</span>
+<span>DJs &amp; Eventos</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-6">
+<button class="w-full py-4 bg-primary-container text-on-primary-container font-bold rounded-lg hover:glow-primary transition-all duration-300 uppercase tracking-wider text-sm">
+                    Book a Table
+                </button>
+<div class="flex justify-between px-2 text-on-surface-variant">
+<a class="flex flex-col items-center gap-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">near_me</span>
+<span class="text-xs">Location</span>
+</a>
+<a class="flex flex-col items-center gap-1 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="text-xs">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col pt-[72px] md:pt-0 pb-[80px] md:pb-0 w-full overflow-hidden">
+<!-- Hero Section -->
+<section class="relative w-full h-[614px] md:h-[716px] flex items-end pb-8 px-margin-mobile md:px-margin-desktop overflow-hidden group">
+<!-- Background Image with Overlay -->
+<div class="absolute inset-0 z-0 bg-surface-container-lowest">
+<img alt="Yolo Beer Garden Vibe" class="w-full h-full object-cover opacity-60 transition-transform duration-1000 group-hover:scale-105" data-alt="A lush, cinematic shot of a vibrant, modern outdoor beer garden at night. Deep neon green and electric lime lights illuminate rich, dark tropical foliage. Silhouettes of stylish patrons are visible in the blurred background. High contrast dark mode aesthetic with a gritty yet premium nightlife atmosphere. Shot on 35mm lens, atmospheric haze." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoWv2DD_AX5tFEUfuzFvEE270KIAXuJK-bBopd4KTfEn5N-Gsu1z7EcslprUCGgGb8Vwi_Yd3uqKhFQnv34LATdk0FO8sTsNt8383DJ4xgbVx1MhzSIej_JyG6igGZZVu20rh_4j8qOxHHRELz9mBni4CYtJ4fK-NUzRVyCAzNrnH0tZHF-xrwK6j33H1t5uSvYi4mymiTozJ5YfJ6ADPZ6NR9hhCXZzIR1Tg2pTeuQJcP3hOTR3Sv"/>
+<!-- Gradient overlay for text readability -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-container-max mx-auto flex flex-col gap-4">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface/50 backdrop-blur-md border border-primary-container/30 rounded-full w-max">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-primary-container uppercase tracking-wider">Open Now until 3AM</span>
+</div>
+<h2 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary max-w-2xl text-balance">
+                        Step into the <span class="text-primary-container">Electric Botanical</span>
+</h2>
+<p class="text-on-surface-variant max-w-lg text-lg">
+                        Where craft brews meet deep beats in a neon-lit urban oasis. Tonight's energy is curated just for you.
+                    </p>
+</div>
+</section>
+<!-- Content Grid Container -->
+<div class="w-full px-margin-mobile md:px-margin-desktop py-12 flex flex-col gap-12 max-w-container-max mx-auto">
+<!-- Bento Grid for Tonight's Highlights -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- What's On Tonight (DJ) - Takes up left side on desktop -->
+<div class="col-span-1 md:col-span-8 glass-panel rounded-2xl overflow-hidden relative group h-[400px]">
+<img alt="DJ Performing" class="absolute inset-0 w-full h-full object-cover opacity-40 transition-transform duration-700 group-hover:scale-105" data-alt="A moody, high-energy portrait of an underground electronic DJ performing live. Intense electric lime and deep green neon lighting cuts through atmospheric fog. The DJ is focused on their decks, wearing stylish dark streetwear. The aesthetic is raw, premium nightlife, high contrast dark mode." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4x9gTkMeW-Pn-qohN9fNDp2hx6sAM3JM016LN7cgXSTu4RW4DgySajm9_6137nSoWRECmZWSfR_Joiu9ylmIXM-Z8SfoH0QTY2it6sx8I1h3ttVi7vPFGzkrHhr6E_G2EaMhEDeAM4aOJPkj1C1OQ0YyECWJKPHG8wBNxuwOmHbN494IsQedpsCuLtBN101OTdhtFYFVC1Mtv4yogVBQlQamkqcz-mKw-4PTbZsp1YLTWZ7M1evmn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+<div class="relative h-full z-10 p-6 md:p-8 flex flex-col justify-end">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2 opacity-80">Live Now · Main Stage</span>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary mb-1">DJ KRYPTONITE</h3>
+<p class="text-primary-container font-medium mb-6">Deep House &amp; Organic Techno Set</p>
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg hover:glow-primary transition-all duration-300">
+                                    Join Guestlist
+                                </button>
+<button class="w-12 h-12 rounded-lg border-2 border-primary-container text-primary-container flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all duration-300">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Happy Hour Card - Right side top -->
+<div class="col-span-1 md:col-span-4 bg-surface-container rounded-2xl p-6 border border-white/5 flex flex-col justify-between h-[190px] hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">local_fire_department</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ends in 2h</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-2xl text-primary font-bold">Neon Hour</h4>
+<p class="text-on-surface-variant text-sm mt-1">2-for-1 on all Signature Drafts</p>
+</div>
+</div>
+<!-- Reserve Card - Right side bottom -->
+<div class="col-span-1 md:col-span-4 glass-panel rounded-2xl p-6 border border-primary-container/20 flex flex-col justify-between h-[190px] relative overflow-hidden group cursor-pointer">
+<div class="absolute inset-0 bg-primary-container/5 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-headline-lg text-2xl text-primary font-bold">Secure Your<br/>Spot</h4>
+<span class="material-symbols-outlined text-primary-container transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform">arrow_outward</span>
+</div>
+<p class="text-on-surface-variant text-sm">Garden tables are filling up fast tonight.</p>
+</div>
+</div>
+</section>
+<!-- Recommended Tonight (Scrollable Horizontal List) -->
+<section class="flex flex-col gap-6">
+<div class="flex justify-between items-end">
+<div>
+<h3 class="font-headline-lg text-3xl text-primary font-bold">Curated Pairings</h3>
+<p class="text-on-surface-variant">Perfect matches for a high-energy night.</p>
+</div>
+<div class="hidden md:flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Scroll Container -->
+<div class="flex overflow-x-auto gap-6 pb-4 hide-scrollbar -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Item 1 -->
+<div class="w-72 shrink-0 bg-surface-container rounded-xl overflow-hidden border border-white/5 hover:border-primary-container/50 transition-colors group cursor-pointer">
+<div class="h-48 relative overflow-hidden bg-surface-container-lowest">
+<img alt="Yolo Hazy IPA" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="A stylized, close-up shot of a frosted pint glass filled with hazy pale ale, sitting next to a rustic wooden board of spicy loaded nachos. The setting is a dark bar illuminated by striking electric lime neon accents. Condensation drips down the glass, highlighting the crisp, refreshing nature of the craft beer. High contrast, premium nightlife aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxKsxQPh_EYWcvvoMvWV3l-7OEnoIUrHBL3UqnDfH1C2OJfzLRX1DQbHH1sN8f7s8kcom7ma--uoHR5nUcIa4ms1Zft7jVhCxeYqRcjE_i5lCKINtXtS9yTRzm7FY3ZTDAiVr2k8c_g8KzJ2Ua6Mc7jIwdpIyAm8pd8yJ7Y3O_WgNYr5WQHUa92XNrQ6HAHVTkBfVeO-93TsIeKJyv5xHPhf8TZAOqe8b8W6WVk7e7dHYN9oVe2Se7"/>
+<div class="absolute top-3 left-3 px-2 py-1 bg-surface-lowest/80 backdrop-blur-md rounded text-xs font-bold text-primary-container">
+                                    NEW
+                                </div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg text-primary leading-tight">Yolo Hazy IPA</h4>
+<span class="text-primary-container font-bold">$8</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Tropical notes, perfectly paired with Spicy Jalapeño Poppers.</p>
+<button class="w-full py-2 border border-white/10 rounded-lg text-primary text-sm font-medium hover:bg-white/5 transition-colors">
+                                    Order to Table
+                                </button>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="w-72 shrink-0 bg-surface-container rounded-xl overflow-hidden border border-white/5 hover:border-primary-container/50 transition-colors group cursor-pointer">
+<div class="h-48 relative overflow-hidden bg-surface-container-lowest">
+<img alt="Midnight Stout" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="A sophisticated, low-angle shot of a dark stout beer in a tulip glass, paired with a rich, dark chocolate truffle dessert on a slate plate. The scene is lit with moody, deep green neon rim lighting against a pitch-black background. The texture of the stout's creamy head is highly detailed. Premium, dark mode, high-end food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWvE7DZc-k5ieOgJrVUr4LdKsgWnY7_hf1zBFsZ0pJhtAAMC2_36zZKB8j2YOYY3DaB4bmn09-iMUrcAAw1awF3v63O4FI0oe-a_Ap3Mhi0WLys4isdcCXO6_zti9PneKUVSzTfL8bgxdJ9kcXrYS6gnQkU1uhUXxHfZJ2l3KA05g2kD3GfIu2nE7xOlOREgtDNKYyOPW6H4_bZAUZz5CxAWEEiIjxmZwl2kVNLbo-md0y77UAauwD"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg text-primary leading-tight">Midnight Stout</h4>
+<span class="text-primary-container font-bold">$9</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Rich espresso tones, pairs with Smoked Brisket Sliders.</p>
+<button class="w-full py-2 border border-white/10 rounded-lg text-primary text-sm font-medium hover:bg-white/5 transition-colors">
+                                    Order to Table
+                                </button>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="w-72 shrink-0 bg-surface-container rounded-xl overflow-hidden border border-white/5 hover:border-primary-container/50 transition-colors group cursor-pointer">
+<div class="h-48 relative overflow-hidden bg-surface-container-lowest">
+<img alt="Botanical Spritz" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" data-alt="A vibrant, refreshing shot of a neon-colored signature cocktail in a highball glass, garnished with exotic botanicals. It sits beside a sleek plate of fresh tuna tartare. The background features dark, lush tropical leaves illuminated by electric lime and deep forest green neon lights. Sharp, modern, high-contrast nightlife photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOAsrVcvi0Wb-jLnpFogabl0MjHS0CsdmhfaqIV7q0s2jHpg--oUzM05kNq_gYZkjTo3ZwwUNNB9z2XYIaZYwOxRherFfraVgwasPuVoVmP0oY7XIyvpo2Z4VE3P2qkH6DtieOzDAlSpQgGuo2w_frWFbGXzwZIwBx4_DfddmTVVwr4D8j_NObVBXP_n6M22JNLbT5XpCcLlEda37zitd2rEpQumiRY3BEtdzQANAAaOU5wjoYziJd"/>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-lg text-primary leading-tight">Botanical Spritz</h4>
+<span class="text-primary-container font-bold">$12</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">Gin, elderflower, lime. Pairs with Truffle Fries.</p>
+<button class="w-full py-2 border border-white/10 rounded-lg text-primary text-sm font-medium hover:bg-white/5 transition-colors">
+                                    Order to Table
+                                </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-margin-mobile py-2 md:hidden bg-surface/80 backdrop-blur-lg border-t border-white/10 shadow-[0_-10px_20px_rgba(0,0,0,0.5)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary text-on-primary rounded-xl px-4 py-1.5 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="font-label-sm text-label-sm mt-1">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-bright p-2 rounded-xl active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">liquor</span>
+<span class="font-label-sm text-label-sm mt-1">Drinks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-bright p-2 rounded-xl active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-label-sm text-label-sm mt-1">Events</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-bright p-2 rounded-xl active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
